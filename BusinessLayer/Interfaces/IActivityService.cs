@@ -11,15 +11,8 @@ public interface IActivityService
         string description,
         int maxParticipants);
 
-    Task<IReadOnlyList<Activity>> GenerateAsync(
-        int eventId,
-        string executionType,
-        string locationType,
-        string locationName,
-        int locationCapacity,
-        int maxParticipants,
-        int count);
     Task<Activity?> GetByIdAsync(int activityId);
+    Task<IReadOnlyList<Activity>> GetByEventIdAsync(int eventId);
     Task UpdateAsync(
         int activityId,
         int eventId,

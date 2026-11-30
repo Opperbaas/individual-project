@@ -1,6 +1,5 @@
 namespace BusinessLayer.Entities;
 
-
 public sealed class SportEvent
 {
     public int EventId { get; set; }

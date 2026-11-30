@@ -12,21 +12,6 @@ public sealed class SportEventService : ISportEventService
         _sportEventRepository = sportEventRepository;
     }
 
-    public Task<IReadOnlyList<SportEvent>> GetAllAsync()
-    {
-        return _sportEventRepository.GetAllAsync();
-    }
-
-    public Task<SportEvent?> GetByIdAsync(int eventId)
-    {
-        if (eventId <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(eventId));
-        }
-
-        return _sportEventRepository.GetByIdAsync(eventId);
-    }
-
     public Task<SportEvent> CreateAsync(
         string eventName,
         string description,
@@ -45,6 +30,21 @@ public sealed class SportEventService : ISportEventService
             StartDate = startDate,
             EndDate = endDate
         });
+    }
+
+    public Task<IReadOnlyList<SportEvent>> GetAllAsync()
+    {
+        return _sportEventRepository.GetAllAsync();
+    }
+
+    public Task<SportEvent?> GetByIdAsync(int eventId)
+    {
+        if (eventId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(eventId));
+        }
+
+        return _sportEventRepository.GetByIdAsync(eventId);
     }
 
     public async Task UpdateAsync(
@@ -74,6 +74,16 @@ public sealed class SportEventService : ISportEventService
         });
     }
 
+    public Task DeleteAsync(int eventId)
+    {
+        if (eventId <= 0)
+        {
+            throw new ArgumentException("Het sportevenement is ongeldig.");
+        }
+
+        return _sportEventRepository.DeleteAsync(eventId);
+    }
+
     private static void ValidateSportEvent(
         string eventName,
         DateTime startDate,
@@ -91,15 +101,5 @@ public sealed class SportEventService : ISportEventService
             throw new ArgumentException(
                 "De begindatum mag niet na de einddatum liggen.");
         }
-    }
-
-    public Task DeleteAsync(int eventId)
-    {
-        if (eventId <= 0)
-        {
-            throw new ArgumentException("Het sportevenement is ongeldig.");
-        }
-
-        return _sportEventRepository.DeleteAsync(eventId);
     }
 }

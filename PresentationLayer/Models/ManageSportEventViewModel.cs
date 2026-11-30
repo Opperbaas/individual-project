@@ -11,6 +11,4 @@ public sealed class ManageSportEventViewModel
     public DateTime EndDate { get; set; }
 
     public IReadOnlyList<Activity> Activities { get; set; } = [];
-    public IReadOnlyList<Location> Locations { get; set; } = [];
-    public IReadOnlyList<TimeSlot> TimeSlots { get; set; } = [];
 }

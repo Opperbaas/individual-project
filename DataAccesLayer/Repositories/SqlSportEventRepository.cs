@@ -14,6 +14,16 @@ public sealed class SqlSportEventRepository : ISportEventRepository
         _dbContext = dbContext;
     }
 
+    public async Task<SportEvent> CreateAsync(SportEvent sportEvent)
+    {
+        ArgumentNullException.ThrowIfNull(sportEvent);
+
+        _dbContext.SportEvents.Add(sportEvent);
+        await _dbContext.SaveChangesAsync();
+
+        return sportEvent;
+    }
+
     public async Task<IReadOnlyList<SportEvent>> GetAllAsync()
     {
         return await _dbContext.SportEvents
@@ -28,16 +38,6 @@ public sealed class SqlSportEventRepository : ISportEventRepository
         return _dbContext.SportEvents
             .AsNoTracking()
             .SingleOrDefaultAsync(sportEvent => sportEvent.EventId == eventId);
-    }
-
-    public async Task<SportEvent> CreateAsync(SportEvent sportEvent)
-    {
-        ArgumentNullException.ThrowIfNull(sportEvent);
-
-        _dbContext.SportEvents.Add(sportEvent);
-        await _dbContext.SaveChangesAsync();
-
-        return sportEvent;
     }
 
     public async Task UpdateAsync(SportEvent sportEvent)

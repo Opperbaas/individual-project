@@ -7,7 +7,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1>Sportevenementen</h1>
-        <p class="text-muted mb-0">Kies een evenement om de planning te bekijken.</p>
+        <p class="text-muted mb-0">Bekijk evenementen en beheer ze als organisator.</p>
     </div>
     @if (User.IsInRole(RoleNames.Organizer))
     {
@@ -41,10 +41,10 @@ else
                             @sportEvent.EndDate.ToString("dd-MM-yyyy")
                         </p>
                         <a class="btn btn-outline-primary"
-                           asp-controller="Planning"
-                           asp-action="Index"
-                           asp-route-eventId="@sportEvent.EventId">
-                            Planning bekijken
+                           asp-controller="SportEvent"
+                           asp-action="Details"
+                           asp-route-id="@sportEvent.EventId">
+                            Details bekijken
                         </a>
                         @if (User.IsInRole(RoleNames.Organizer))
                         {

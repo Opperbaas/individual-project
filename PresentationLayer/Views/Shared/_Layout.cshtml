@@ -33,28 +33,18 @@
                                 Sportevenementen
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Location"
+                               asp-action="Index">
+                                Locaties
+                            </a>
+                        </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
                                 <span class="nav-link nav-welcome">Welkom, @User.Identity.Name</span>
                             </li>
-                            @if (User.IsInRole(RoleNames.Volunteer))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                       asp-controller="Volunteer"
-                                       asp-action="Index">
-                                        Mijn planning
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                       asp-controller="Availability"
-                                       asp-action="Create">
-                                        Beschikbaarheid
-                                    </a>
-                                </li>
-                            }
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post">
                                     @Html.AntiForgeryToken()

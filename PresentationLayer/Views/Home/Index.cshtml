@@ -13,17 +13,15 @@
                 <span class="home-eyebrow">Organizer dashboard</span>
                 <h1>Neem de leiding over jouw <span>sportevent.</span></h1>
                 <p class="home-hero-lead">
-                    Maak evenementen, bouw planningen en zorg dat jouw team
-                    klaarstaat voor de start.
+                    Maak evenementen en beheer de bijbehorende activiteiten.
                 </p>
             }
             else if (isVolunteer)
             {
                 <span class="home-eyebrow">Volunteer hub</span>
-                <h1>Jouw inzet maakt het <span>verschil.</span></h1>
+                <h1>Ontdek jouw volgende <span>sportevent.</span></h1>
                 <p class="home-hero-lead">
-                    Bekijk jouw toegewezen planningen en ontdek waar jij het
-                    volgende sportevent sterker maakt.
+                    Bekijk sportevenementen en ontdek welke activiteiten er zijn.
                 </p>
             }
             else if (isParticipant)
@@ -31,8 +29,7 @@
                 <span class="home-eyebrow">Participant zone</span>
                 <h1>Vind jouw volgende <span>sportieve uitdaging.</span></h1>
                 <p class="home-hero-lead">
-                    Ontdek sportevenementen, schrijf je in en beleef elk event
-                    samen met andere deelnemers.
+                    Ontdek sportevenementen en bekijk de activiteiten.
                 </p>
             }
             else
@@ -60,9 +57,9 @@
                 }
                 else if (isVolunteer)
                 {
-                    <a asp-controller="Volunteer" asp-action="Index"
+                    <a asp-controller="SportEvent" asp-action="Index"
                        class="btn home-btn-primary">
-                        Mijn planning
+                        Bekijk evenementen
                         <span aria-hidden="true">→</span>
                     </a>
                     <a asp-controller="SportEvent" asp-action="Index"
@@ -117,7 +114,7 @@
                     <b>7</b>
                 </div>
                 <div class="home-score-status">
-                    <i></i> Planning on track
+                    <i></i> Ready to play
                 </div>
             </div>
             <div class="home-orbit home-orbit-one"></div>
@@ -139,13 +136,13 @@
                 <span class="home-card-number">02</span>
                 <div class="home-card-icon home-card-icon-orange">●</div>
                 <h2>Teams organiseren</h2>
-                <p>Koppel activiteiten, locaties, tijdsloten en vrijwilligers.</p>
+                <p>Beheer de activiteiten van je sportevenement.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">03</span>
                 <div class="home-card-icon home-card-icon-blue">✓</div>
                 <h2>Alles onder controle</h2>
-                <p>Zie direct waar de planning compleet is en waar actie nodig is.</p>
+                <p>Houd de evenementgegevens en activiteiten overzichtelijk bij.</p>
             </article>
         }
         else if (isVolunteer)
@@ -153,20 +150,20 @@
             <article class="home-value-card">
                 <span class="home-card-number">01</span>
                 <div class="home-card-icon home-card-icon-teal">✓</div>
-                <h2>Mijn opdrachten</h2>
-                <p>Bekijk snel wanneer en waar jij als vrijwilliger nodig bent.</p>
+                <h2>Bekijk evenementen</h2>
+                <p>Ontdek welke sportevenementen eraan komen.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">02</span>
                 <div class="home-card-icon home-card-icon-orange">●</div>
-                <h2>Jouw beschikbaarheid</h2>
-                <p>Houd jouw beschikbaarheid duidelijk en actueel bij.</p>
+                <h2>Ontdek activiteiten</h2>
+                <p>Bekijk welke activiteiten bij een evenement horen.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">03</span>
                 <div class="home-card-icon home-card-icon-blue">↗</div>
-                <h2>Samen sterk</h2>
-                <p>Help organisatoren om ieder event soepel te laten verlopen.</p>
+                <h2>Sportief meedoen</h2>
+                <p>Vind een evenement dat bij jou past.</p>
             </article>
         }
         else if (isParticipant)
@@ -180,14 +177,14 @@
             <article class="home-value-card">
                 <span class="home-card-number">02</span>
                 <div class="home-card-icon home-card-icon-orange">●</div>
-                <h2>Doe mee</h2>
-                <p>Schrijf je eenvoudig in en maak deel uit van het team.</p>
+                <h2>Bekijk activiteiten</h2>
+                <p>Ontdek welke onderdelen bij het evenement horen.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">03</span>
                 <div class="home-card-icon home-card-icon-blue">✓</div>
-                <h2>Blijf op de hoogte</h2>
-                <p>Alle belangrijke eventinformatie vind je overzichtelijk terug.</p>
+                <h2>Vind een event</h2>
+                <p>Bekijk de beschikbare sportevenementen.</p>
             </article>
         }
         else
@@ -195,20 +192,20 @@
             <article class="home-value-card">
                 <span class="home-card-number">01</span>
                 <div class="home-card-icon home-card-icon-teal">↗</div>
-                <h2>Overzichtelijk plannen</h2>
-                <p>Alle activiteiten, locaties en tijdsloten helder bij elkaar.</p>
+                <h2>Account aanmaken</h2>
+                <p>Maak een account aan om de applicatie te gebruiken.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">02</span>
                 <div class="home-card-icon home-card-icon-orange">●</div>
-                <h2>Sterke teams</h2>
-                <p>Koppel vrijwilligers aan het juiste moment en de juiste plek.</p>
+                <h2>Events bekijken</h2>
+                <p>Ontdek sportevenementen en bijbehorende activiteiten.</p>
             </article>
             <article class="home-value-card">
                 <span class="home-card-number">03</span>
                 <div class="home-card-icon home-card-icon-blue">✓</div>
-                <h2>Zonder gedoe</h2>
-                <p>Werk samen vanuit één duidelijke en betrouwbare planning.</p>
+                <h2>Activiteiten beheren</h2>
+                <p>Organisatoren kunnen activiteiten eenvoudig beheren.</p>
             </article>
         }
     </section>
@@ -223,7 +220,7 @@
             else if (isVolunteer)
             {
                 <span class="home-eyebrow home-eyebrow-dark">Volunteer mode</span>
-                <h2>Bekijk waar jouw hulp het verschil maakt.</h2>
+                <h2>Ontdek sportevenementen en activiteiten.</h2>
             }
             else if (isParticipant)
             {
@@ -245,9 +242,9 @@
         }
         else if (isVolunteer)
         {
-            <a asp-controller="Volunteer" asp-action="Index"
+            <a asp-controller="SportEvent" asp-action="Index"
                class="btn home-panel-button">
-                Naar mijn planning <span aria-hidden="true">→</span>
+                Naar de evenementen <span aria-hidden="true">→</span>
             </a>
         }
         else

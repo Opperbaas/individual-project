@@ -31,6 +31,15 @@ public sealed class SqlActivityRepository : IActivityRepository
             .SingleOrDefaultAsync(activity => activity.ActivityId == activityId);
     }
 
+    public async Task<IReadOnlyList<Activity>> GetByEventIdAsync(int eventId)
+    {
+        return await _dbContext.Activities
+            .AsNoTracking()
+            .Where(activity => activity.EventId == eventId)
+            .OrderBy(activity => activity.ActivityName)
+            .ToListAsync();
+    }
+
     public async Task UpdateAsync(Activity activity)
     {
         var existing = await _dbContext.Activities

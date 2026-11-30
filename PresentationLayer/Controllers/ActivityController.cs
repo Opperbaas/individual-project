@@ -49,9 +49,9 @@ public sealed class ActivityController : Controller
                 model.MaxParticipants);
 
             return RedirectToAction(
-                "Index",
-                "Planning",
-                new { eventId = model.EventId });
+                "Manage",
+                "SportEvent",
+                new { id = model.EventId });
         }
         catch (ArgumentException exception)
         {

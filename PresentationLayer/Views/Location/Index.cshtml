@@ -1,0 +1,68 @@
+@model PresentationLayer.Models.LocationViewModel
+
+@{
+    ViewData["Title"] = "Locaties";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Locaties</h1>
+        <p class="text-muted mb-0">Bekijk de beschikbare sportlocaties.</p>
+    </div>
+    @if (User.IsInRole(RoleNames.Organizer))
+    {
+        <a class="btn btn-primary"
+           asp-controller="Location"
+           asp-action="Create">
+            Locatie toevoegen
+        </a>
+    }
+</div>
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+@if (Model.Locations.Count == 0)
+{
+    <div class="alert alert-info">
+        Er zijn nog geen locaties beschikbaar.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var location in Model.Locations)
+        {
+            <div class="col-md-6 col-lg-4">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">@location.Name</h2>
+                        <p class="text-muted">@location.LocationType</p>
+                        <p class="card-text">Capaciteit: @location.Capacity</p>
+                        @if (!string.IsNullOrWhiteSpace(location.Description))
+                        {
+                            <p class="card-text">@location.Description</p>
+                        }
+                        <a class="btn btn-outline-primary"
+                           asp-controller="Location"
+                           asp-action="Details"
+                           asp-route-locationId="@location.LocationId">
+                            Details bekijken
+                        </a>
+                        @if (User.IsInRole(RoleNames.Organizer))
+                        {
+                            <a class="btn btn-primary"
+                               asp-controller="Location"
+                               asp-action="Edit"
+                               asp-route-locationId="@location.LocationId">
+                                Bewerken
+                            </a>
+                        }
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}

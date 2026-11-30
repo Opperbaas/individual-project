@@ -2,10 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PresentationLayer.Models;
 
-public sealed class CreateLocationViewModel
+public sealed class LocationViewModel
 {
     public int LocationId { get; set; }
-    public int EventId { get; set; }
 
     [Required]
     [StringLength(200)]
@@ -19,9 +18,11 @@ public sealed class CreateLocationViewModel
 
     [Range(1, int.MaxValue)]
     [Display(Name = "Capaciteit")]
-    public int Capacity { get; set; } = 1;
+    public int Capacity { get; set; }
 
     [StringLength(1000)]
     [Display(Name = "Beschrijving")]
     public string Description { get; set; } = "";
+
+    public List<LocationViewModel> Locations { get; set; } = new();
 }

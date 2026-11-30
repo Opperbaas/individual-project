@@ -36,8 +36,8 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Activiteit toevoegen</button>
-    <a asp-controller="Planning" asp-action="Index"
-       asp-route-eventId="@Model.EventId"
+    <a asp-controller="SportEvent" asp-action="Manage"
+       asp-route-id="@Model.EventId"
        class="btn btn-outline-secondary">
         Annuleren
     </a>
