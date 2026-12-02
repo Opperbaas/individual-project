@@ -23,13 +23,11 @@ public sealed class SportEventService : ISportEventService
             startDate,
             endDate);
 
-        return _sportEventRepository.CreateAsync(new SportEvent
-        {
-            EventName = eventName.Trim(),
-            Description = description?.Trim() ?? "",
-            StartDate = startDate,
-            EndDate = endDate
-        });
+        return _sportEventRepository.CreateAsync(new SportEvent(
+            eventName.Trim(),
+            description?.Trim() ?? "",
+            startDate,
+            endDate));
     }
 
     public Task<IReadOnlyList<SportEvent>> GetAllAsync()
@@ -64,14 +62,12 @@ public sealed class SportEventService : ISportEventService
             startDate,
             endDate);
 
-        await _sportEventRepository.UpdateAsync(new SportEvent
-        {
-            EventId = eventId,
-            EventName = eventName.Trim(),
-            Description = description?.Trim() ?? "",
-            StartDate = startDate,
-            EndDate = endDate
-        });
+        await _sportEventRepository.UpdateAsync(
+            eventId,
+            eventName.Trim(),
+            description?.Trim() ?? "",
+            startDate,
+            endDate);
     }
 
     public Task DeleteAsync(int eventId)

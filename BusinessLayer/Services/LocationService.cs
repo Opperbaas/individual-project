@@ -20,13 +20,11 @@ public sealed class LocationService : ILocationService
   {
     ValidateLocation(locationName, locationType, capacity);
 
-    return _locationRepository.CreateAsync(new Location
-    {
-      Name = locationName.Trim(),
-      LocationType = locationType.Trim(),
-      Capacity = capacity,
-      Description = description?.Trim() ?? ""
-    });
+    return _locationRepository.CreateAsync(new Location(
+      locationName.Trim(),
+      locationType.Trim(),
+      capacity,
+      description?.Trim() ?? ""));
   }
 
   public Task<IReadOnlyList<Location>> GetAllAsync()
@@ -58,14 +56,12 @@ public sealed class LocationService : ILocationService
 
     ValidateLocation(locationName, locationType, capacity);
 
-    await _locationRepository.UpdateAsync(new Location
-    {
-      LocationId = locationId,
-      Name = locationName.Trim(),
-      LocationType = locationType.Trim(),
-      Capacity = capacity,
-      Description = description?.Trim() ?? ""
-    });
+    await _locationRepository.UpdateAsync(
+      locationId,
+      locationName.Trim(),
+      locationType.Trim(),
+      capacity,
+      description?.Trim() ?? "");
   }
 
   public Task DeleteAsync(int locationId)

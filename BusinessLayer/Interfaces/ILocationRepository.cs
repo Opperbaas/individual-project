@@ -7,6 +7,11 @@ public interface ILocationRepository
     Task<Location> CreateAsync(Location location);
     Task<Location?> GetByIdAsync(int locationId);
     Task<IReadOnlyList<Location>> GetAllAsync();
-    Task UpdateAsync(Location location);
+    Task UpdateAsync(
+        int locationId,
+        string locationName,
+        string locationType,
+        int capacity,
+        string description);
     Task DeleteAsync(int locationId);
 }

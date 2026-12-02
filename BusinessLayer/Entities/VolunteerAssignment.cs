@@ -2,10 +2,20 @@ namespace BusinessLayer.Entities;
 
 public sealed class VolunteerAssignment
 {
-    public int AssignmentId { get; set; }
-    public int UserId { get; set; }
-    public int ActivityScheduleId { get; set; }
+    private VolunteerAssignment()
+    {
+    }
 
-    public ActivitySchedule ActivitySchedule { get; set; } = null!;
-    public User User { get; set; } = null!;
+    public VolunteerAssignment(int userId, int activityScheduleId)
+    {
+        UserId = userId;
+        ActivityScheduleId = activityScheduleId;
+    }
+
+    public int AssignmentId { get; private set; }
+    public int UserId { get; private set; }
+    public int ActivityScheduleId { get; private set; }
+
+    public ActivitySchedule ActivitySchedule { get; private set; } = null!;
+    public User User { get; private set; } = null!;
 }

@@ -49,13 +49,11 @@ public sealed class SqlAccountRepository : IAccountRepository
             throw new InvalidOperationException("De standaardrol 'User' ontbreekt in dbo.Role.");
         }
 
-        _dbContext.Users.Add(new User
-        {
-            RoleId = roleId.Value,
-            Name = name,
-            Email = email,
-            PasswordHash = passwordHash
-        });
+        _dbContext.Users.Add(new User(
+            roleId.Value,
+            name,
+            email,
+            passwordHash));
 
         await _dbContext.SaveChangesAsync();
     }

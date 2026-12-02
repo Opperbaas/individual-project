@@ -25,14 +25,12 @@ public sealed class ActivityService : IActivityService
             activityType,
             maxParticipants);
 
-        return _activityRepository.CreateAsync(new Activity
-        {
-            EventId = eventId,
-            ActivityName = activityName.Trim(),
-            ActivityType = activityType.Trim(),
-            Description = description?.Trim() ?? "",
-            MaxParticipants = maxParticipants
-        });
+        return _activityRepository.CreateAsync(new Activity(
+            eventId,
+            activityName.Trim(),
+            activityType.Trim(),
+            description?.Trim() ?? "",
+            maxParticipants));
     }
 
     public Task<Activity?> GetByIdAsync(int activityId)
@@ -74,15 +72,12 @@ public sealed class ActivityService : IActivityService
             activityType,
             maxParticipants);
 
-        await _activityRepository.UpdateAsync(new Activity
-        {
-            ActivityId = activityId,
-            EventId = eventId,
-            ActivityName = activityName.Trim(),
-            ActivityType = activityType.Trim(),
-            Description = description?.Trim() ?? "",
-            MaxParticipants = maxParticipants
-        });
+        await _activityRepository.UpdateAsync(
+            activityId,
+            activityName.Trim(),
+            activityType.Trim(),
+            description?.Trim() ?? "",
+            maxParticipants);
     }
 
     public Task DeleteAsync(int activityId)

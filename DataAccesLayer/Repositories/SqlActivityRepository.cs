@@ -40,19 +40,25 @@ public sealed class SqlActivityRepository : IActivityRepository
             .ToListAsync();
     }
 
-    public async Task UpdateAsync(Activity activity)
+    public async Task UpdateAsync(
+        int activityId,
+        string activityName,
+        string activityType,
+        string description,
+        int maxParticipants)
     {
         var existing = await _dbContext.Activities
-            .SingleOrDefaultAsync(item => item.ActivityId == activity.ActivityId);
+            .SingleOrDefaultAsync(item => item.ActivityId == activityId);
         if (existing is null)
         {
             throw new KeyNotFoundException("De activiteit bestaat niet.");
         }
 
-        existing.ActivityName = activity.ActivityName;
-        existing.ActivityType = activity.ActivityType;
-        existing.Description = activity.Description;
-        existing.MaxParticipants = activity.MaxParticipants;
+        existing.UpdateDetails(
+            activityName,
+            activityType,
+            description,
+            maxParticipants);
         await _dbContext.SaveChangesAsync();
     }
 

@@ -40,20 +40,25 @@ public sealed class SqlSportEventRepository : ISportEventRepository
             .SingleOrDefaultAsync(sportEvent => sportEvent.EventId == eventId);
     }
 
-    public async Task UpdateAsync(SportEvent sportEvent)
+    public async Task UpdateAsync(
+        int eventId,
+        string eventName,
+        string description,
+        DateTime startDate,
+        DateTime endDate)
     {
-        ArgumentNullException.ThrowIfNull(sportEvent);
         var existing = await _dbContext.SportEvents
-            .SingleOrDefaultAsync(item => item.EventId == sportEvent.EventId);
+            .SingleOrDefaultAsync(item => item.EventId == eventId);
         if (existing is null)
         {
             throw new KeyNotFoundException("Het sportevenement bestaat niet.");
         }
 
-        existing.EventName = sportEvent.EventName;
-        existing.Description = sportEvent.Description;
-        existing.StartDate = sportEvent.StartDate;
-        existing.EndDate = sportEvent.EndDate;
+        existing.UpdateDetails(
+            eventName,
+            description,
+            startDate,
+            endDate);
         await _dbContext.SaveChangesAsync();
     }
 

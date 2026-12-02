@@ -33,17 +33,22 @@ public sealed class SqlLocationRepository(ApplicationDbContext dbContext) : ILoc
             .ToListAsync();
     }
 
-    public async Task UpdateAsync(Location location)
+    public async Task UpdateAsync(
+        int locationId,
+        string locationName,
+        string locationType,
+        int capacity,
+        string description)
     {
-        ArgumentNullException.ThrowIfNull(location);
         var existing = await dbContext.Locations
-            .SingleOrDefaultAsync(item => item.LocationId == location.LocationId)
+            .SingleOrDefaultAsync(item => item.LocationId == locationId)
             ?? throw new KeyNotFoundException("De locatie bestaat niet.");
 
-        existing.Name = location.Name;
-        existing.LocationType = location.LocationType;
-        existing.Capacity = location.Capacity;
-        existing.Description = location.Description;
+        existing.UpdateDetails(
+            locationName,
+            locationType,
+            capacity,
+            description);
         await dbContext.SaveChangesAsync();
     }
 
