@@ -15,7 +15,7 @@ public sealed class SportEvent
         UpdateDetails(eventName, description, startDate, endDate);
     }
 
-    public int EventId { get; private set; }
+    public int EventId { get; }
     public string EventName { get; private set; } = "";
     public string Description { get; private set; } = "";
     public DateTime StartDate { get; private set; }

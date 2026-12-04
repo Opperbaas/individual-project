@@ -6,16 +6,15 @@ public sealed class User
     {
     }
 
-    public User(int roleId, string name, string email, string passwordHash)
+    public User(Role role, string name, string email, string passwordHash)
     {
-        RoleId = roleId;
+        Role = role;
         Name = name;
         Email = email;
         PasswordHash = passwordHash;
     }
 
-    public int UserId { get; private set; }
-    public int RoleId { get; private set; }
+    public int UserId { get; }
     public string Name { get; private set; } = "";
     public string Email { get; private set; } = "";
     public string PasswordHash { get; private set; } = "";
@@ -38,8 +37,8 @@ public sealed class User
         PasswordHash = passwordHash;
     }
 
-    public void ChangeRole(int roleId)
+    public void ChangeRole(Role role)
     {
-        RoleId = roleId;
+        Role = role;
     }
 }

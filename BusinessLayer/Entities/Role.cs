@@ -11,7 +11,7 @@ public sealed class Role
         UpdateDetails(name, description);
     }
 
-    public int RoleId { get; private set; }
+    public int RoleId { get; }
     public string Name { get; private set; } = "";
     public string? Description { get; private set; }
     public ICollection<User> Users { get; private set; } = new List<User>();

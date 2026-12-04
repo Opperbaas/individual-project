@@ -8,21 +8,19 @@ public sealed class Registration
     }
 
     public Registration(
-        int userId,
-        int activityScheduleId,
+        User user,
+        ActivitySchedule activitySchedule,
         DateTime registeredAt,
         string status)
     {
-        UserId = userId;
-        ActivityScheduleId = activityScheduleId;
+        User = user;
+        ActivitySchedule = activitySchedule;
         RegisteredAt = registeredAt;
         Status = status;
     }
 
-    public int RegistrationId { get; private set; }
-    public int UserId { get; private set; }
-    public int ActivityScheduleId { get; private set; }
-    public DateTime RegisteredAt { get; private set; }
+    public int RegistrationId { get; }
+    public DateTime RegisteredAt { get; }
     public string Status { get; private set; } = "";
 
     public User User { get; private set; } = null!;

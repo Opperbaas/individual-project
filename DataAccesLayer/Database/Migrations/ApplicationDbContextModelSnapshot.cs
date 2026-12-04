@@ -215,7 +215,8 @@ namespace DataAccesLayer.Database.Migrations
 
                     b.HasIndex("ActivityScheduleId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "ActivityScheduleId")
+                        .IsUnique();
 
                     b.ToTable("Registration", (string)null);
                 });

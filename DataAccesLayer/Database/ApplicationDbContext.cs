@@ -42,7 +42,8 @@ public class ApplicationDbContext : DbContext
             entity.Property(activity => activity.Description).HasMaxLength(1000).IsRequired();
             entity.HasOne(activity => activity.Event)
                 .WithMany(eventEntity => eventEntity.Activities)
-                .HasForeignKey(activity => activity.EventId)
+                .HasForeignKey("EventId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -64,7 +65,8 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(timeSlot => timeSlot.TimeSlotId);
             entity.HasOne(timeSlot => timeSlot.Event)
                 .WithMany(eventEntity => eventEntity.TimeSlots)
-                .HasForeignKey(timeSlot => timeSlot.EventId)
+                .HasForeignKey("EventId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -74,13 +76,16 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(planning => planning.PlanningId);
             entity.Property(planning => planning.Name).HasMaxLength(200).IsRequired();
             entity.Property(planning => planning.Status).HasMaxLength(50).IsRequired();
+            entity.Property(planning => planning.CreatedAt).IsRequired();
             entity.HasOne(planning => planning.Event)
                 .WithMany(eventEntity => eventEntity.Plannings)
-                .HasForeignKey(planning => planning.EventId)
+                .HasForeignKey("EventId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(planning => planning.CreatedByUser)
                 .WithMany(user => user.CreatedPlannings)
-                .HasForeignKey(planning => planning.CreatedByUserId)
+                .HasForeignKey("CreatedByUserId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -90,19 +95,23 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(schedule => schedule.ActivityScheduleId);
             entity.HasOne(schedule => schedule.Planning)
                 .WithMany(planning => planning.ActivitySchedules)
-                .HasForeignKey(schedule => schedule.PlanningId)
+                .HasForeignKey("PlanningId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(schedule => schedule.Activity)
                 .WithMany(activity => activity.ActivitySchedules)
-                .HasForeignKey(schedule => schedule.ActivityId)
+                .HasForeignKey("ActivityId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(schedule => schedule.Location)
                 .WithMany(location => location.ActivitySchedules)
-                .HasForeignKey(schedule => schedule.LocationId)
+                .HasForeignKey("LocationId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(schedule => schedule.TimeSlot)
                 .WithMany(timeSlot => timeSlot.ActivitySchedules)
-                .HasForeignKey(schedule => schedule.TimeSlotId)
+                .HasForeignKey("TimeSlotId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -112,7 +121,8 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(availability => availability.AvailabilityId);
             entity.HasOne(availability => availability.User)
                 .WithMany(user => user.Availabilities)
-                .HasForeignKey(availability => availability.UserId)
+                .HasForeignKey("UserId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -121,18 +131,19 @@ public class ApplicationDbContext : DbContext
             entity.ToTable("Registration");
             entity.HasKey(registration => registration.RegistrationId);
             entity.Property(registration => registration.Status).HasMaxLength(50).IsRequired();
-            entity.HasIndex(registration => new
-            {
-                registration.UserId,
-                registration.ActivityScheduleId
-            }).IsUnique();
+            entity.Property(registration => registration.RegisteredAt).IsRequired();
+            entity.Property<int>("UserId");
+            entity.Property<int>("ActivityScheduleId");
+            entity.HasIndex("UserId", "ActivityScheduleId").IsUnique();
             entity.HasOne(registration => registration.User)
                 .WithMany(user => user.Registrations)
-                .HasForeignKey(registration => registration.UserId)
+                .HasForeignKey("UserId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(registration => registration.ActivitySchedule)
                 .WithMany(schedule => schedule.Registrations)
-                .HasForeignKey(registration => registration.ActivityScheduleId)
+                .HasForeignKey("ActivityScheduleId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -142,11 +153,13 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(assignment => assignment.AssignmentId);
             entity.HasOne(assignment => assignment.User)
                 .WithMany(user => user.VolunteerAssignments)
-                .HasForeignKey(assignment => assignment.UserId)
+                .HasForeignKey("UserId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(assignment => assignment.ActivitySchedule)
                 .WithMany(schedule => schedule.VolunteerAssignments)
-                .HasForeignKey(assignment => assignment.ActivityScheduleId)
+                .HasForeignKey("ActivityScheduleId")
+                .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -160,7 +173,8 @@ public class ApplicationDbContext : DbContext
             entity.Property(user => user.PasswordHash).HasMaxLength(255).IsRequired();
             entity.HasOne(user => user.Role)
                 .WithMany(role => role.Users)
-                .HasForeignKey(user => user.RoleId);
+                .HasForeignKey("RoleId")
+                .IsRequired();
         });
 
         modelBuilder.Entity<Role>(entity =>

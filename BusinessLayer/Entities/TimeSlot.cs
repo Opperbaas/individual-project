@@ -8,17 +8,16 @@ public sealed class TimeSlot
     }
 
     public TimeSlot(
-        int eventId,
+        SportEvent eventEntity,
         DateOnly slotDate,
         TimeOnly startTime,
         TimeOnly endTime)
     {
-        EventId = eventId;
+        Event = eventEntity;
         UpdateTimeRange(slotDate, startTime, endTime);
     }
 
-    public int TimeSlotId { get; private set; }
-    public int EventId { get; private set; }
+    public int TimeSlotId { get; }
     public DateOnly SlotDate { get; private set; }
     public TimeOnly StartTime { get; private set; }
     public TimeOnly EndTime { get; private set; }

@@ -6,15 +6,13 @@ public sealed class VolunteerAssignment
     {
     }
 
-    public VolunteerAssignment(int userId, int activityScheduleId)
+    public VolunteerAssignment(User user, ActivitySchedule activitySchedule)
     {
-        UserId = userId;
-        ActivityScheduleId = activityScheduleId;
+        User = user;
+        ActivitySchedule = activitySchedule;
     }
 
-    public int AssignmentId { get; private set; }
-    public int UserId { get; private set; }
-    public int ActivityScheduleId { get; private set; }
+    public int AssignmentId { get; }
 
     public ActivitySchedule ActivitySchedule { get; private set; } = null!;
     public User User { get; private set; } = null!;

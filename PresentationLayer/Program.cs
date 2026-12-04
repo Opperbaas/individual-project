@@ -16,6 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IAccountRepository, SqlAccountRepository>();
+builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<ISportEventRepository, SqlSportEventRepository>();
 builder.Services.AddScoped<IActivityRepository, SqlActivityRepository>();
 builder.Services.AddScoped<ISportEventService, SportEventService>();

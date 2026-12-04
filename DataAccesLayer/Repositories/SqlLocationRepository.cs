@@ -59,7 +59,7 @@ public sealed class SqlLocationRepository(ApplicationDbContext dbContext) : ILoc
             ?? throw new KeyNotFoundException("De locatie bestaat niet.");
 
         var isInUse = await dbContext.ActivitySchedules
-            .AnyAsync(schedule => schedule.LocationId == locationId);
+            .AnyAsync(schedule => schedule.Location.LocationId == locationId);
 
         if (isInUse)
         {

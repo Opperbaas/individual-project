@@ -8,24 +8,22 @@ public sealed class Planning
     }
 
     public Planning(
-        int eventId,
-        int createdByUserId,
+        SportEvent eventEntity,
+        User createdByUser,
         string name,
         string status,
         bool isAiGenerated,
         DateTime createdAt)
     {
-        EventId = eventId;
-        CreatedByUserId = createdByUserId;
+        Event = eventEntity;
+        CreatedByUser = createdByUser;
         Name = name;
         Status = status;
         IsAiGenerated = isAiGenerated;
         CreatedAt = createdAt;
     }
 
-    public int PlanningId { get; private set; }
-    public int EventId { get; private set; }
-    public int CreatedByUserId { get; private set; }
+    public int PlanningId { get; }
     public string Name { get; private set; } = "";
     public string Status { get; private set; } = "";
     public bool IsAiGenerated { get; private set; }

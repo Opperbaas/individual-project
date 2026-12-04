@@ -8,18 +8,17 @@ public sealed class Activity
     }
 
     public Activity(
-        int eventId,
+        SportEvent eventEntity,
         string activityName,
         string activityType,
         string description,
         int maxParticipants)
     {
-        EventId = eventId;
+        Event = eventEntity;
         UpdateDetails(activityName, activityType, description, maxParticipants);
     }
 
-    public int ActivityId { get; private set; }
-    public int EventId { get; private set; }
+    public int ActivityId { get; }
     public int MaxParticipants { get; private set; }
     public string ActivityName { get; private set; } = "";
     public string ActivityType { get; private set; } = "";

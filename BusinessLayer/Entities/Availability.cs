@@ -7,17 +7,16 @@ public sealed class Availability
     }
 
     public Availability(
-        int userId,
+        User user,
         DateOnly availableDate,
         TimeOnly startTime,
         TimeOnly endTime)
     {
-        UserId = userId;
+        User = user;
         UpdateTimeRange(availableDate, startTime, endTime);
     }
 
-    public int AvailabilityId { get; private set; }
-    public int UserId { get; private set; }
+    public int AvailabilityId { get; }
     public DateOnly AvailableDate { get; private set; }
     public TimeOnly StartTime { get; private set; }
     public TimeOnly EndTime { get; private set; }

@@ -73,7 +73,7 @@ public sealed class ActivityController : Controller
         return View("~/Views/Activity/Edit.cshtml",
             new CreateActivityViewModel
             {
-                EventId = activity.EventId,
+                EventId = activity.Event.EventId,
                 ActivityId = id,
                 ActivityName = activity.ActivityName,
                 ActivityType = activity.ActivityType,
@@ -131,7 +131,7 @@ public sealed class ActivityController : Controller
             return RedirectToAction(
                 "Manage",
                 "SportEvent",
-                new { id = activity.EventId });
+                new { id = activity.Event.EventId });
         }
         catch (InvalidOperationException exception)
         {
@@ -139,7 +139,7 @@ public sealed class ActivityController : Controller
             return RedirectToAction(
                 "Manage",
                 "SportEvent",
-                new { id = activity.EventId });
+                new { id = activity.Event.EventId });
         }
     }
 }

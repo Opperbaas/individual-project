@@ -6,13 +6,17 @@ namespace BusinessLayer.Services;
 public sealed class ActivityService : IActivityService
 {
     private readonly IActivityRepository _activityRepository;
+    private readonly ISportEventRepository _sportEventRepository;
 
-    public ActivityService(IActivityRepository activityRepository)
+    public ActivityService(
+        IActivityRepository activityRepository,
+        ISportEventRepository sportEventRepository)
     {
         _activityRepository = activityRepository;
+        _sportEventRepository = sportEventRepository;
     }
 
-    public Task<Activity> CreateAsync(
+    public async Task<Activity> CreateAsync(
         int eventId,
         string activityName,
         string activityType,
@@ -25,8 +29,13 @@ public sealed class ActivityService : IActivityService
             activityType,
             maxParticipants);
 
-        return _activityRepository.CreateAsync(new Activity(
-            eventId,
+        var sportEvent = await _sportEventRepository.GetByIdAsync(eventId)
+            ?? throw new ArgumentException(
+                "Het sportevenement is ongeldig.",
+                nameof(eventId));
+
+        return await _activityRepository.CreateAsync(new Activity(
+            sportEvent,
             activityName.Trim(),
             activityType.Trim(),
             description?.Trim() ?? "",

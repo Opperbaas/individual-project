@@ -18,6 +18,7 @@ public sealed class SqlActivityRepository : IActivityRepository
     {
         ArgumentNullException.ThrowIfNull(activity);
 
+        _dbContext.SportEvents.Attach(activity.Event);
         _dbContext.Activities.Add(activity);
         await _dbContext.SaveChangesAsync();
 
@@ -28,6 +29,7 @@ public sealed class SqlActivityRepository : IActivityRepository
     {
         return _dbContext.Activities
             .AsNoTracking()
+            .Include(activity => activity.Event)
             .SingleOrDefaultAsync(activity => activity.ActivityId == activityId);
     }
 
@@ -35,7 +37,7 @@ public sealed class SqlActivityRepository : IActivityRepository
     {
         return await _dbContext.Activities
             .AsNoTracking()
-            .Where(activity => activity.EventId == eventId)
+            .Where(activity => activity.Event.EventId == eventId)
             .OrderBy(activity => activity.ActivityName)
             .ToListAsync();
     }
@@ -72,7 +74,7 @@ public sealed class SqlActivityRepository : IActivityRepository
         }
 
         if (await _dbContext.ActivitySchedules
-                .AnyAsync(item => item.ActivityId == activityId))
+                .AnyAsync(item => item.Activity.ActivityId == activityId))
         {
             throw new InvalidOperationException(
                 "De activiteit kan niet worden verwijderd omdat deze in een planning wordt gebruikt.");

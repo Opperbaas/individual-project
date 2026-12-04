@@ -23,7 +23,7 @@ public sealed class SqlAccountRepository : IAccountRepository
             .Select(user => new AccountUserRecord
             {
                 UserId = user.UserId,
-                RoleId = user.RoleId,
+                RoleId = user.Role.RoleId,
                 Name = user.Name,
                 Email = user.Email,
                 PasswordHash = user.PasswordHash,
@@ -39,18 +39,17 @@ public sealed class SqlAccountRepository : IAccountRepository
 
     public async Task CreateAsync(string name, string email, string passwordHash)
     {
-        var roleId = await _dbContext.Roles
+        var role = await _dbContext.Roles
             .Where(role => role.Name == RoleNames.User)
-            .Select(role => (int?)role.RoleId)
             .SingleOrDefaultAsync();
 
-        if (roleId is null)
+        if (role is null)
         {
             throw new InvalidOperationException("De standaardrol 'User' ontbreekt in dbo.Role.");
         }
 
         _dbContext.Users.Add(new User(
-            roleId.Value,
+            role,
             name,
             email,
             passwordHash));

@@ -4,7 +4,6 @@ using BusinessLayer.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PresentationLayer.Models;
 
@@ -12,15 +11,11 @@ namespace PresentationLayer.Controllers;
 
 public class AccountController : Controller
 {
-    private readonly IAccountRepository _accountRepository;
-    private readonly IPasswordHasher<AccountUserRecord> _passwordHasher;
+    private readonly IAccountService _accountService;
 
-    public AccountController(
-        IAccountRepository accountRepository,
-        IPasswordHasher<AccountUserRecord> passwordHasher)
+    public AccountController(IAccountService accountService)
     {
-        _accountRepository = accountRepository;
-        _passwordHasher = passwordHasher;
+        _accountService = accountService;
     }
 
     [HttpGet]
@@ -45,11 +40,8 @@ public class AccountController : Controller
             return View(model);
         }
 
-        var user = await _accountRepository.FindByEmailAsync(model.Email);
-        if (user is not null && _passwordHasher.VerifyHashedPassword(
-                user,
-                user.PasswordHash,
-                model.Password) != PasswordVerificationResult.Failed)
+        var user = await _accountService.AuthenticateAsync(model.Email, model.Password);
+        if (user is not null)
         {
             await SignInUserAsync(user, model.RememberMe);
 
@@ -82,22 +74,13 @@ public class AccountController : Controller
             return View(model);
         }
 
-        if (await _accountRepository.EmailExistsAsync(model.Email))
-        {
-            ModelState.AddModelError(nameof(model.Email), "Er bestaat al een account met dit e-mailadres.");
-            return View(model);
-        }
-
-        var user = new AccountUserRecord
-        {
-            Name = model.Name,
-            Email = model.Email
-        };
-        var passwordHash = _passwordHasher.HashPassword(user, model.Password);
-
+        AuthenticatedAccount? user;
         try
         {
-            await _accountRepository.CreateAsync(model.Name, model.Email, passwordHash);
+            user = await _accountService.RegisterAsync(
+                model.Name,
+                model.Email,
+                model.Password);
         }
         catch (InvalidOperationException exception)
         {
@@ -105,7 +88,14 @@ public class AccountController : Controller
             return View(model);
         }
 
-        user = (await _accountRepository.FindByEmailAsync(model.Email))!;
+        if (user is null)
+        {
+            ModelState.AddModelError(
+                nameof(model.Email),
+                "Er bestaat al een account met dit e-mailadres.");
+            return View(model);
+        }
+
         await SignInUserAsync(user, isPersistent: false);
         return RedirectToAction("Index", "Home");
     }
@@ -118,7 +108,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    private async Task SignInUserAsync(AccountUserRecord user, bool isPersistent)
+    private async Task SignInUserAsync(AuthenticatedAccount user, bool isPersistent)
     {
         var claims = new List<Claim>
         {

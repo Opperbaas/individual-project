@@ -72,9 +72,9 @@ public sealed class SqlSportEventRepository : ISportEventRepository
         }
 
         var hasDependencies = await _dbContext.Activities
-            .AnyAsync(item => item.EventId == eventId) ||
-            await _dbContext.TimeSlots.AnyAsync(item => item.EventId == eventId) ||
-            await _dbContext.Plannings.AnyAsync(item => item.EventId == eventId);
+            .AnyAsync(item => item.Event.EventId == eventId) ||
+            await _dbContext.TimeSlots.AnyAsync(item => item.Event.EventId == eventId) ||
+            await _dbContext.Plannings.AnyAsync(item => item.Event.EventId == eventId);
 
         if (hasDependencies)
         {

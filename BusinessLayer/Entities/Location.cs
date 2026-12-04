@@ -16,7 +16,7 @@ public sealed class Location
         UpdateDetails(name, locationType, capacity, description);
     }
 
-    public int LocationId { get; private set; }
+    public int LocationId { get; }
     public string Name { get; private set; } = "";
     public string LocationType { get; private set; } = "";
     public int Capacity { get; private set; }
