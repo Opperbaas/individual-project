@@ -22,6 +22,9 @@ builder.Services.AddScoped<IActivityRepository, SqlActivityRepository>();
 builder.Services.AddScoped<ISportEventService, SportEventService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<ILocationRepository, SqlLocationRepository>();
+builder.Services.AddScoped<IPlanningRepository, SqlPlanningRepository>();
+builder.Services.AddScoped<IPlanningService, PlanningService>();
+builder.Services.AddScoped<PlanningValidationService>();
 builder.Services.AddScoped<IActivityService, ActivityService>();
 builder.Services.AddScoped<IPasswordHasher<AccountUserRecord>, PasswordHasher<AccountUserRecord>>();
 builder.Services

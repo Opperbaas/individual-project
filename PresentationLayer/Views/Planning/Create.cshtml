@@ -1,0 +1,35 @@
+@model PresentationLayer.Models.PlanningViewModel
+
+@{
+    ViewData["Title"] = "Planning aanmaken";
+}
+
+<h1>Planning aanmaken</h1>
+
+<form asp-controller="Planning" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EventId" class="form-label"></label>
+        <select asp-for="EventId" asp-items="Model.Events" class="form-select">
+            <option value="">-- Kies een sportevenement --</option>
+        </select>
+        <span asp-validation-for="EventId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Planning aanmaken</button>
+    <a asp-controller="SportEvent" asp-action="Index" class="btn btn-outline-secondary">
+        Annuleren
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

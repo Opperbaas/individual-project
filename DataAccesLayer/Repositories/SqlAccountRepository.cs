@@ -16,6 +16,13 @@ public sealed class SqlAccountRepository : IAccountRepository
         _dbContext = dbContext;
     }
 
+    public Task<User?> GetUserByIdAsync(int userId)
+    {
+        return _dbContext.Users
+            .AsNoTracking()
+            .SingleOrDefaultAsync(user => user.UserId == userId);
+    }
+
     public Task<AccountUserRecord?> FindByEmailAsync(string email)
     {
         return _dbContext.Users
