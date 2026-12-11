@@ -1,5 +1,7 @@
 using BusinessLayer.DTOs;
 using BusinessLayer.Interfaces;
+using DataAccesLayer.DTOs;
+using DataAccesLayer.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
 namespace BusinessLayer.Services;
@@ -7,6 +9,7 @@ namespace BusinessLayer.Services;
 public sealed class AccountService : IAccountService
 {
     private readonly IAccountRepository _accountRepository;
+    // ASP.NET Core Identity gebruikt dit om wachtwoordhashes te maken en te controleren; het hoort niet bij EF Core.
     private readonly IPasswordHasher<AccountUserRecord> _passwordHasher;
 
     public AccountService(

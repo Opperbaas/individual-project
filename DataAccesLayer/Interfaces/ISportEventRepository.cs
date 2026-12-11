@@ -1,6 +1,6 @@
 using BusinessLayer.Entities;
 
-namespace BusinessLayer.Interfaces;
+namespace DataAccesLayer.Interfaces;
 
 public interface ISportEventRepository
 {

@@ -1,6 +1,5 @@
 using BusinessLayer.Interfaces;
-using BusinessLayer.Enums;
-using BusinessLayer.Services;
+using SharedModels.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PresentationLayer.Models;

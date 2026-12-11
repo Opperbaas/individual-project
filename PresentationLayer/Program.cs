@@ -1,6 +1,8 @@
 using BusinessLayer.DTOs;
 using BusinessLayer.Interfaces;
 using BusinessLayer.Services;
+using DataAccesLayer.DTOs;
+using DataAccesLayer.Interfaces;
 using DataAccesLayer.Database;
 using DataAccesLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;

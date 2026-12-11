@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\BusinessLayer\BusinessLayer.csproj" />
+    <ProjectReference Include="..\..\DataAccesLayer\DataAccesLayer.csproj" />
+    <ProjectReference Include="..\..\SharedModels\SharedModels.csproj" />
   </ItemGroup>
 
 </Project>

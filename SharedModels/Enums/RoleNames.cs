@@ -1,4 +1,4 @@
-namespace BusinessLayer.Enums;
+namespace SharedModels.Enums;
 
 public static class RoleNames
 {

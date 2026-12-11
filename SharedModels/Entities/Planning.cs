@@ -29,6 +29,7 @@ public sealed class Planning
     public bool IsAiGenerated { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
+
     public SportEvent Event { get; private set; } = null!;
     public User CreatedByUser { get; private set; } = null!;
     public ICollection<ActivitySchedule> ActivitySchedules { get; private set; }

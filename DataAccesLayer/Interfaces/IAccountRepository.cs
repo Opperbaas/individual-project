@@ -1,7 +1,7 @@
-using BusinessLayer.DTOs;
+using DataAccesLayer.DTOs;
 using BusinessLayer.Entities;
 
-namespace BusinessLayer.Interfaces;
+namespace DataAccesLayer.Interfaces;
 
 public interface IAccountRepository
 {

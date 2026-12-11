@@ -1,9 +1,9 @@
 using BusinessLayer.Entities;
-using BusinessLayer.DTOs;
-using BusinessLayer.Interfaces;
+using DataAccesLayer.DTOs;
+using DataAccesLayer.Interfaces;
 using DataAccesLayer.Database;
 using Microsoft.EntityFrameworkCore;
-using BusinessLayer.Enums;
+using SharedModels.Enums;
 
 namespace DataAccesLayer.Repositories;
 

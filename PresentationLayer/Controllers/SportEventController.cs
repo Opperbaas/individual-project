@@ -1,4 +1,4 @@
-using BusinessLayer.Enums;
+using SharedModels.Enums;
 using BusinessLayer.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

@@ -1,5 +1,6 @@
 using BusinessLayer.Entities;
 using BusinessLayer.Interfaces;
+using DataAccesLayer.Interfaces;
 using BusinessLayer.DTOs;
 
 namespace BusinessLayer.Services;

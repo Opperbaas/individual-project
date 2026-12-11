@@ -1,4 +1,4 @@
-namespace BusinessLayer.DTOs;
+namespace DataAccesLayer.DTOs;
 
 public sealed class AccountUserRecord
 {
